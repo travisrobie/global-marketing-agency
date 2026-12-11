@@ -50,11 +50,11 @@ if(Cookies.get('intro_played') == undefined){
 // 		// triggerGA();
 // 	break;
 // 	case 'false':
-// 		window['ga-disable-UA-140479315-1'] = true;
+// 		window['ga-disable-UA-XXXXXXXXX-X'] = true;
 // 		gdpr_prompt = true;
 // 	break;
 // 	default:
-// 		window['ga-disable-UA-140479315-1'] = true;
+// 		window['ga-disable-UA-XXXXXXXXX-X'] = true;
 // 		gdpr_prompt = true;
 // 	break;
 // }
@@ -166,7 +166,7 @@ $(function(){
 	// 		$('#accept_cookies').click(function(){
 	// 			Cookies.set('ga_accepted', 'true', { expires: 365 });
 	// 			Cookies.set('3rd_party_accepted', 'true', { expires: 365 });
-	// 			delete window['ga-disable-UA-140479315-1'];
+	// 			delete window['ga-disable-UA-XXXXXXXXX-X'];
 	// 			$('#gdpr_prompt').removeClass('active');
 	// 			$('.onoffswitch-checkbox, .switch-input').prop('checked', true);
 	// 		});

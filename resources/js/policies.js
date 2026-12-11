@@ -19,11 +19,11 @@ $(function(){
     $('.ga_checkbox, #checkboxAnalytics').change(function(){
       if($(this).prop('checked')){
         Cookies.set('ga_accepted', 'true', { expires: 365 });
-        delete window['ga-disable-UA-140479315-1'];
+        delete window['ga-disable-UA-XXXXXXXXX-X'];
         $('#gdpr_prompt').removeClass('active');
       }else{
         Cookies.set('ga_accepted', 'false', { expires: 365 });
-        window['ga-disable-UA-140479315-1'] = true;
+        window['ga-disable-UA-XXXXXXXXX-X'] = true;
         $('#gdpr_prompt').addClass('active');
       }
     })
