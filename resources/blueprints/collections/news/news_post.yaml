@@ -1,0 +1,48 @@
+sections:
+  main:
+    display: Main
+    fields:
+      -
+        handle: title
+        field:
+          type: text
+          display: Title
+          validate: required
+          default: 'Title Placeholder'
+          localizable: true
+      -
+        handle: pub_date
+        field:
+          type: date
+          allow_blank: false
+          earliest_date: 'January 1, 1900'
+          format: m/d/y
+          input_format: M/D/YY
+          display: 'Publication Date'
+          validate: required
+          time_enabled: true
+          time_required: true
+      -
+        handle: pub_url
+        field:
+          type: text
+          display: 'Publication URL'
+          validate: required
+      -
+        handle: description
+        field:
+          type: textarea
+          display: Description
+          validate: required
+      -
+        handle: thumb
+        field:
+          type: assets
+          container: amazon_s3
+          folder: news
+          restrict: true
+          max_files: 1
+          display: Thumb
+          validate: required
+taxonomies: true
+title: 'News Post'

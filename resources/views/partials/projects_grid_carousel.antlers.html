@@ -1,0 +1,85 @@
+<section id="grid">
+
+	{{ collection:projects scope="project" }}
+    	<div class="case" data-caseurl="{{ url }}" data-bgimage="{{ background_image replace="s3.amazonaws.com/|" }}">
+		  	<div class="case_inner">
+
+		  		<div class="bg_video object-fit__container">
+		  				{{ if project:video_loop }}
+				  			<video class="object-fit__cover" loop muted preload="none" data-poster="{{ background_image replace="s3.amazonaws.com/|" }}" data-src="{{ project:video_loop replace="s3.amazonaws.com/|" }}" onloadedmetadata="this.muted = true">
+				      			<img data-src="{{ background_image replace="s3.amazonaws.com/|" }}">
+				      		</video>
+				      	{{ endif }}
+
+			      		{{ if darken_carousel }}
+						<div class="case_masthead_screen" style="opacity:{{ darken_carousel_opacity }};"></div>
+					{{ endif }}
+		  		</div>
+
+		  		<div class="case_content">
+		  			{{ if split_title }}
+		  				<h1><span>{{ title_1 }}</span></h1>
+		  				<h1><span>{{ title_2 }}</span></h1>
+							<h2>{{ project_name }}</h2>
+		  			{{ else }}
+		  				<h1><span>{{ client }}</span></h1>
+							<h2>{{ project_name }}</h2>
+		  			{{ endif }}
+
+		  		</div>
+
+		  	</div>
+	  	</div>
+	{{ /collection:projects }}
+
+	<!-- <div class="policies_footer">
+		<div class="policies_footer_inner"></div>
+	</div> -->
+
+</section>
+
+<section id="carousel">
+  	<div class="swiper-container">
+	    <div id="carousel_inner" class="swiper-wrapper">
+
+	    	{{ collection:projects scope="project"}}
+	    		<div class="swiper-slide" data-caseurl="{{ url }}" data-transitionimage="{{ background_image replace="s3.amazonaws.com/|" }}">
+			      	<div class="bg object-fit__container">
+
+			      		{{ if darken_carousel }}
+							<div class="case_masthead_screen" style="opacity:{{ darken_carousel_opacity }};"></div>
+						{{ endif }}
+
+			      		{{ if project:video_loop }}
+				      		<video class="object-fit__cover" loop muted preload="auto" data-poster="{{ background_image replace="s3.amazonaws.com/|" }}" data-src="{{ project:video_loop replace="s3.amazonaws.com/|" }}" onloadedmetadata="this.muted = true">
+				      			<img data-src="{{ background_image replace="s3.amazonaws.com/|" }}">
+				      		</video>
+				      	{{ else }}
+			      			<img data-src="{{ background_image replace="s3.amazonaws.com/|" }}">
+			      		{{ endif }}
+			      	</div>
+			      	<div class="slide_inner">
+			      		{{ if split_title }}
+			  				<h1><span>{{ title_1 }}</span></h1>
+			  				<h1><span>{{ title_2 }}</span></h1>
+								<h2>{{ project_name }}</h2>
+			  			{{ else }}
+			  				<h1><span>{{ client }}</span></h1>
+								<h2>{{ project_name }}</h2>
+			  			{{ endif }}
+			      	</div>
+		        </div>
+	    	{{ /collection:projects }}
+
+	    </div>
+
+	    <!-- Add Arrows -->
+		<div class="swiper-button-next"></div>
+		<div class="swiper-button-prev"></div>
+
+	</div>
+
+	<div id="policies_footer">
+
+	</div>
+</section>

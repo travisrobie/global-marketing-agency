@@ -1,0 +1,295 @@
+taxonomies: true
+title: Project
+tabs:
+  carousel_and_grid:
+    display: 'Carousel and Grid'
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              required: true
+              display: 'Full Title'
+              validate:
+                - required
+              localizable: true
+          -
+            handle: client
+            field:
+              type: text
+              display: Client
+              validate:
+                - required
+              width: 50
+              instructions_position: above
+              listable: hidden
+              visibility: visible
+              replicator_preview: true
+              input_type: text
+              antlers: false
+              hide_display: false
+          -
+            handle: project_name
+            field:
+              type: text
+              display: 'Project Name'
+              validate: required
+              width: 50
+          -
+            handle: split_title
+            field:
+              type: toggle
+              instructions: 'Check this box and fill out the hidden fields if the client name is too long to display correctly in the landing page carousel.'
+              display: 'Split Client Name'
+          -
+            handle: title_1
+            field:
+              type: text
+              display: 'Client Line 1'
+              width: 50
+              show_when:
+                split_title: '1'
+          -
+            handle: title_2
+            field:
+              type: text
+              display: 'Client Line 2'
+              width: 50
+              show_when:
+                split_title: '1'
+          -
+            handle: video_loop
+            field:
+              type: assets
+              container: amazon_s3
+              folder: case_study_videos
+              restrict: true
+              max_files: 1
+              display: 'Carousel Video Loop'
+              instructions: 'Upload a video if available.'
+              width: 50
+          -
+            handle: background_image
+            field:
+              type: assets
+              container: amazon_s3
+              folder: case_study_images
+              restrict: true
+              max_files: 1
+              mode: grid
+              display: 'Carousel & Grid Image'
+              width: 50
+              instructions_position: above
+              listable: hidden
+              visibility: visible
+              replicator_preview: true
+              allow_uploads: true
+              show_filename: true
+              show_set_alt: true
+              hide_display: false
+              validate:
+                - required
+          -
+            handle: darken_carousel
+            field:
+              type: toggle
+              width: 50
+              display: 'Darken Carousel & Grid Video Rollover'
+          -
+            handle: darken_carousel_opacity
+            field:
+              type: radio
+              options:
+                '.1': 10%
+                '.2': 20%
+                '.3': 30%
+                '.4': 40%
+                '.5': 50%
+                '.6': 60%
+                '.7': 70%
+                '.8': 80%
+              inline: true
+              display: 'Darken Carousel and Grid Opacity'
+              default: 10%
+              show_when:
+                darken_carousel: '1'
+              width: 50
+  project_detail:
+    display: 'Project Detail'
+    sections:
+      -
+        fields:
+          -
+            handle: masthead_background_image
+            field:
+              type: assets
+              container: amazon_s3
+              folder: case_study_images
+              restrict: true
+              max_files: 1
+              mode: grid
+              display: 'Masthead Background Image'
+              width: 50
+          -
+            handle: darken_masthead_image
+            field:
+              type: toggle
+              instructions: 'Choose this and set opacity if the image needs to be darker so you can read the knockout text.'
+              display: 'Darken Masthead Image'
+              width: 50
+          -
+            handle: masthead_darken_percentage
+            field:
+              type: radio
+              options:
+                '.1': 10%
+                '.2': 20%
+                '.3': 30%
+                '.4': 40%
+                '.5': 50%
+                '.6': 60%
+                '.7': 70%
+                '.8': 80%
+              inline: true
+              display: 'Masthead Darken Percentage'
+              default: '.1'
+              show_when:
+                darken_masthead_image: '1'
+          -
+            handle: description
+            field:
+              type: textarea
+              display: Description
+              validate: required
+          -
+            handle: content_blocks
+            field:
+              type: replicator
+              sets:
+                main:
+                  display: Main
+                  instructions: null
+                  icon: null
+                  sets:
+                    video:
+                      display: Video
+                      instructions: null
+                      icon: null
+                      fields:
+                        -
+                          handle: video_poster_image
+                          field:
+                            type: assets
+                            container: amazon_s3
+                            folder: case_study_images
+                            restrict: true
+                            max_files: 1
+                            mode: grid
+                            display: 'Video Poster Image'
+                            validate: required
+                        -
+                          handle: vimeo_video_id
+                          field:
+                            type: text
+                            display: 'Vimeo Video ID'
+                            validate:
+                              - required
+                              - numeric
+                            instructions_position: above
+                            listable: hidden
+                            visibility: visible
+                            replicator_preview: true
+                            input_type: text
+                            antlers: false
+                            hide_display: false
+                    single_image:
+                      display: 'Single Image'
+                      instructions: null
+                      icon: null
+                      fields:
+                        -
+                          handle: image
+                          field:
+                            type: assets
+                            container: amazon_s3
+                            folder: case_study_images
+                            restrict: true
+                            max_files: 1
+                            mode: grid
+                            display: Image
+                            validate: required
+                    image_set:
+                      display: 'Image Set'
+                      instructions: 'An image set will display as a row of images on desktop and a carousel on mobile.'
+                      icon: null
+                      fields:
+                        -
+                          handle: border_between_slides
+                          field:
+                            type: toggle
+                            instructions: |-
+                              Enable this if the slides backgrounds run together too much.
+                              A white, 2px vertical border will show between slides.
+                            display: 'Border Between Images on Desktop'
+                        -
+                          handle: images
+                          field:
+                            type: assets
+                            container: amazon_s3
+                            folder: case_study_images
+                            restrict: true
+                            max_files: 5
+                            mode: grid
+                            display: Images
+                            validate: required
+                    image_set_no_carousel:
+                      display: 'Image Set - No Carousel'
+                      instructions: 'An image set that will display as a row of images on desktop, and stacked on mobile. If you need to hide a spacer image, add the alt tag "spacer_image".'
+                      icon: null
+                      fields:
+                        -
+                          handle: images
+                          field:
+                            type: assets
+                            container: amazon_s3
+                            folder: case_study_images
+                            restrict: true
+                            max_files: 4
+                            mode: grid
+                            display: Images
+                    fullbleed_image_set:
+                      display: 'Full bleed carousel'
+                      instructions: 'A fullbleed image set will display as a carousel on mobile and desktop.'
+                      icon: null
+                      fields:
+                        -
+                          handle: images
+                          field:
+                            type: assets
+                            container: amazon_s3
+                            folder: case_study_images
+                            restrict: true
+                            mode: grid
+                            display: Images
+              display: 'Content Blocks'
+              validate: required
+              instructions_position: above
+              listable: hidden
+              visibility: visible
+              replicator_preview: true
+              collapse: false
+              previews: true
+              fullscreen: true
+              hide_display: false
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field:
+              type: slug
+              localizable: true

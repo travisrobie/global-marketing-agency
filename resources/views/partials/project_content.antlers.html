@@ -1,0 +1,152 @@
+<div id="case_container">
+	<section id="case_masthead" data-bg="{{ masthead_background_image replace="s3.amazonaws.com/|" }}" class="snap_section" style="background-image:url({{ masthead_background_image replace="s3.amazonaws.com/|" }})">
+
+		{{ if darken_masthead_image }}
+			<div class="case_masthead_screen" style="opacity:{{ masthead_darken_percentage }};"></div>
+		{{ endif }}
+
+      	<div id="case_masthead_inner">
+      		<h1>{{ client }}</h1>
+      		<h2>{{ project_name }}</h2>
+      		<p>{{ description }}</p>
+
+      		<div id="social">
+	      		{{ partial:social_share }}
+	      	</div>
+
+      	</div>
+
+	</section>
+	<section id="case_content">
+
+		{{ content_blocks }}
+
+			{{ if type == "video" }}
+
+					<article class="video snap_section">
+						<div class="video_inner">
+								<div class="vimeo-video">
+										<iframe class="vimeo-video-iframe single" id="video{{ vimeo_video_id }}" src="https://player.vimeo.com/video/{{ vimeo_video_id }}?dnt=1&playsinline=0" width="100" height="100" frameborder="0" allow="autoplay; fullscreen" allowfullscreen=""></iframe>
+								</div>
+								<div class="play_prompt" style="background-image:url({{ video_poster_image replace="s3.amazonaws.com/|" }});"></div>
+						 </div>
+					</article>
+
+		  	{{ elseif type == "image_set" }}
+
+			    <article class="image_set swiper-container snap_section">
+				    <div class="swiper-wrapper {{ if border_between_slides }} borders{{ endif }}">
+				    	{{ images }}
+					      <div class="swiper-slide">
+					      	<img src="{{ value replace="s3.amazonaws.com/|" }}">
+					      </div>
+				      	{{ /images }}
+				    </div>
+				    <!-- Add Arrows -->
+				    <div class="swiper-button-next"></div>
+				    <div class="swiper-button-prev"></div>
+				    <!-- Add Pagination -->
+	   				<div class="swiper-pagination"></div>
+				</article>
+
+			{{ elseif type == "fullbleed_image_set" }}
+
+			    <article class="fullbleed_image_set swiper-container snap_section">
+				    <div class="swiper-wrapper">
+				    	{{ images }}
+					      <div class="swiper-slide">
+					      	<img src="{{ value replace="s3.amazonaws.com/|" }}">
+					      </div>
+				      	{{ /images }}
+				    </div>
+				    <!-- Add Arrows -->
+				    <div class="swiper-button-next"></div>
+				    <div class="swiper-button-prev"></div>
+				    <!-- Add Pagination -->
+	   				<div class="swiper-pagination"></div>
+				</article>
+
+		    {{ elseif type == "single_image" }}
+
+		    	<article class="image snap_section">
+					<img src="{{ image replace="s3.amazonaws.com/|" }}">
+				</article>
+
+				{{ elseif type == "image_set_no_carousel" }}
+
+					<article class="image_set_no_carousel snap_section">
+						<div class="swiper-wrapper ">
+							{{ assets:images }}
+								<div class="swiper-slide">
+									<img src="{{ url replace="s3.amazonaws.com/|" }}">
+								</div>
+								{{ /assets:images }}
+						</div>
+				</article>
+
+			{{ /if }}
+
+		{{ /content_blocks }}
+	</section>
+
+	<section id="case_footer">
+
+		{{ collection:previous in="projects" as="project" limit="1" sort="order" wrap="true" }}
+
+			{{ project }}
+				<div class="prev_case case_footer_btn" data-transitionimage="{{ background_image replace="s3.amazonaws.com/|" }}" data-caseurl="{{ url }}" data-index="{{ order | subtract:1 }}">
+
+					<div class="rollover" style="background-image:url({{ background_image replace="s3.amazonaws.com/|" }})">
+
+						{{ if darken_masthead_image }}
+							<div class="case_masthead_screen" style="opacity:{{ masthead_darken_percentage }};"></div>
+						{{ endif }}
+
+					</div>
+
+					<div class="title">
+						<p>Prev Project</p>
+						{{ if split_title }}
+			  				<h1>{{ title_1 }}</h1>
+			  				<h1>{{ title_2 }}</h1>
+			  			{{ else }}
+			  				<h1>{{ client }}</h1>
+			  			{{ endif }}
+					</div>
+				</div>
+			{{ /project }}
+
+		{{ /collection:previous }}
+
+		{{ collection:next in="projects" as="project" limit="1" sort="order" wrap="true"}}
+
+			{{ project }}
+				<div class="next_case case_footer_btn" data-transitionimage="{{ background_image replace="s3.amazonaws.com/|" }}" data-caseurl="{{ url }}" data-index="{{ order | subtract:1 }}">
+
+					<div class="rollover" style="background-image:url({{ background_image replace="s3.amazonaws.com/|" }})">
+
+						{{ if darken_masthead_image }}
+							<div class="case_masthead_screen" style="opacity:{{ masthead_darken_percentage }};"></div>
+						{{ endif }}
+
+					</div>
+
+					<div class="title">
+						<p>Next Project</p>
+						{{ if split_title }}
+			  				<h1>{{ title_1 }}</h1>
+			  				<h1>{{ title_2 }}</h1>
+			  			{{ else }}
+			  				<h1>{{ client }}</h1>
+			  			{{ endif }}
+					</div>
+				</div>
+			{{ /project }}
+
+		{{ /collection:next }}
+
+	</section>
+
+	<div id="back_to_projects" class="back_to_projects_btn">- Back to Projects -</div>
+
+</div>

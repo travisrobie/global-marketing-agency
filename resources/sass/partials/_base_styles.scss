@@ -1,0 +1,39 @@
+//
+// BREAKPOINTS
+//
+
+// $bp_mobile_small: (max-width 359px) (orientation portrait);
+// $bp_mobile_small_ls: (max-width 568px) (orientation landscape);
+// $bp_mobile_large: (min-width 360px) (max-width 739px) (orientation portrait);
+// $bp_mobile_pt:(max-width 767px) (orientation portrait);
+$bp_mobile_ls:(max-width 767px) (orientation landscape);
+$bp_mobile: max-width 767px;
+$ls:(orientation landscape);
+$bp_tablet: (min-width 768px) (max-width 1024px);
+$bp_desktop: (min-width 768px);
+$bp_desktop_privacy_footer: 868px;
+$bp_wide1: 1000px;
+$bp_wide2: 1200px;
+
+
+// colors
+
+$gold:#FECC07;
+$grey_text:#53565a;
+
+
+//positioning
+
+$desktop_logo_top:50px;
+$desktop_logo_left:68px;
+$desktop_text_left:160px;
+$desktop_text_top:145px;
+$desktop_hamburger_right:70px;
+$desktop_logotype_bottom:34px;
+
+$mobile_logo_top:24px;
+$mobile_logo_left:30px;
+$mobile_text_left:30px;
+$mobile_text_top:100px;
+$mobile_hamburger_right:36px;
+$mobile_logotype_bottom:28px;

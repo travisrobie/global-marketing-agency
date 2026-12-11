@@ -1,0 +1,71 @@
+sections:
+  main:
+    display: Leadership
+    fields:
+      -
+        handle: people
+        field:
+          type: grid
+          mode: table
+          fields:
+            -
+              handle: name
+              field:
+                type: text
+                display: Name
+                validate: required
+            -
+              handle: title
+              field:
+                type: text
+                display: Title
+                validate: required
+            -
+              handle: bio
+              field:
+                type: textarea
+                display: Bio
+                validate: required
+            -
+              handle: headshot
+              field:
+                type: assets
+                container: amazon_s3
+                folder: people_page
+                restrict: true
+                max_files: 1
+                mode: grid
+                display: Headshot
+                validate: required
+          display: People
+          validate: required
+  team:
+    display: Team
+    fields:
+      -
+        handle: team_members
+        field:
+          type: grid
+          mode: table
+          fields:
+            -
+              handle: name
+              field:
+                type: text
+                display: Name
+                validate: required
+            -
+              handle: photo
+              field:
+                type: assets
+                container: amazon_s3
+                folder: people_page
+                restrict: true
+                max_files: 1
+                mode: grid
+                display: Photo
+                validate: image
+          display: 'Team Members'
+          validate: required
+taxonomies: true
+title: People

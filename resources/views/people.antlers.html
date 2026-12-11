@@ -1,0 +1,101 @@
+<section id="people_carousel">
+  	<div class="swiper-container" id="people_swiper_container">
+	    <div class="swiper-wrapper">
+
+        {{ people }}
+
+  		      <article class="swiper-slide">
+  		      	<img src="{{ headshot replace="s3.amazonaws.com/|" }}">
+  		      	<div class="slide_inner">
+  		      		<h1>{{ name }}</h1>
+  		      		<h2>{{ title }}</h2>
+  		      		<p>{{ bio }}</p>
+  		      	</div>
+  		      </article>
+
+		    {{ /people }}
+
+		    {{# {{ people sort="random" }}
+          {{ if team == "executive" }}
+  		      <article class="swiper-slide">
+  		      	<img src="{{ headshot replace="s3.amazonaws.com/|" }}">
+  		      	<div class="slide_inner">
+  		      		<h1>{{ name }}</h1>
+  		      		<h2>{{ title }}</h2>
+  		      		<p>{{ bio }}</p>
+  		      	</div>
+  		      </article>
+          {{ endif }}
+		    {{ /people }} #}}
+
+        {{# {{ people sort="random" }}
+          {{ if team == "director" }}
+  		      <article class="swiper-slide">
+  		      	<img src="{{ headshot replace="s3.amazonaws.com/|" }}">
+  		      	<div class="slide_inner">
+  		      		<h1>{{ name }}</h1>
+  		      		<h2>{{ title }}</h2>
+  		      		<p>{{ bio }}</p>
+  		      	</div>
+  		      </article>
+          {{ endif }}
+		    {{ /people }} #}}
+
+		    {{# <article id="team_slide" class="swiper-slide">
+		    	<img src="https://assets.tbwachiatdayny.com/misc/team_bg.gif">
+		    	<div id="team_slide_inner">
+		    		{{ team_members limit="12" }}
+		    			<div class="team_member">
+		    				<img src="{{ photo replace="s3.amazonaws.com/|" }}">
+		    			</div>
+		    		{{ /team_members }}
+		    	</div>
+		      	<div class="slide_inner team_slide_inner">
+		      		<h1>See Team</h1>
+		      	</div>
+		    </article> #}}
+
+	    </div>
+
+	    <!-- Add Arrows -->
+	    <div class="swiper-button-next"></div>
+	    <div class="swiper-button-prev"></div>
+
+	    <!-- Add Scrollbar -->
+		<div class="swiper-scrollbar"></div>
+
+	</div>
+
+	<div id="team_container">
+		<div id="team_slider">
+			{{ team_members }}
+    			<div class="team_member">
+    				<img data-src="{{ photo replace="s3.amazonaws.com/|" }}">
+    			</div>
+    		{{ /team_members }}
+		</div>
+	</div>
+	<div id="team_close_x" class="close_team"></div>
+	<div id="team_close_prompt" class="close_team">Back to Leadership</div>
+</section>
+
+{{ section:page_vars }}
+
+	<meta property="og:title"         content="TBWA\Chiat\Day NY - People" />
+	<meta property="og:description"   content="We’re the New York office of TBWA\Chiat\Day. We’re known as the Disruption® Company. And we help brands find strategic and creative white space through the power of Disruption." />
+	<meta property="og:image"         content="https://assets.tbwachiatdayny.com/misc/BlackSkull_YellowBG.jpg" />
+
+{{ /section:page_vars }}
+
+{{ section:page_scripts }}
+
+	<!-- <script src="https://assets.tbwachiatdayny.com/js/vendor/ThrowPropsPlugin.min.js"></script> --><!-- greensock paid plugin -->
+
+   	{{ theme:js src="people.min" tag="true" cache_bust="true"}}
+
+   	<script>
+    	$(function(){
+    		checkForImagesLoaded(function(){});
+    	})
+    </script>
+{{ /section:page_scripts }}

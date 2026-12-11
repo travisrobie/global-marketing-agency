@@ -1,0 +1,62 @@
+<section id="news_section">
+	<h1 class="animated">News</h1>
+
+	{{ collection:news sort="order:desc" paginate="true" as="posts" limit="15" }}
+	{{ posts }}
+		<article data-url="{{ pub_url }}">
+			<p class="date">{{ pub_date }}</p>
+			<img class="lazy" src="{{ thumb replace="s3.amazonaws.com/|" }}"/>
+			<div class="copy">
+				<p class="copy_date">{{ pub_date }}</p>
+				<h2>{{ title }}</h2>
+				<p class="desc">{{ description }}</p>
+		</article>
+		{{ /posts }}
+
+		{{ paginate }}
+			 <div id="pagination">
+				 <div class="left">
+					 <a href="{{ prev_page }}">< Previous</a>
+				</div>
+				<div class="middle">Page {{ current_page }} of {{ total_pages }}</div>
+				<div class="middle_mobile">{{ current_page }} of {{ total_pages }}</div>
+				<div class="right">
+			 		<a href="{{ next_page }}">Next ></a>
+				</div>
+			</div>
+	 {{ /paginate }}
+
+	{{ /collection:news }}
+
+
+	<h3 class="copy">Please reach out to <a href="mailto:press@example.com">press@example.com</a> with any access queries on the above.</h3>
+</section>
+
+
+{{ section:page_vars }}
+	<meta property="og:title"         content="TBWA\Chiat\Day NY - News" />
+	<meta property="og:description"   content="We’re the New York office of TBWA\Chiat\Day. We’re known as the Disruption® Company. And we help brands find strategic and creative white space through the power of Disruption." />
+	<meta property="og:image"         content="https://assets.tbwachiatdayny.com/misc/BlackSkull_YellowBG.jpg" />
+{{ /section:page_vars }}
+
+{{ section:page_scripts }}
+		{{# {{ theme:js src="vendor/jquery.lazy.min.js" tag="true" }} #}}
+
+		<script>
+			$(function(){
+
+				checkForImagesLoaded(function(){});
+
+				// $('.lazy').lazy({
+        //   effect: "fadeIn",
+        //   effectTime: 1000,
+        //   threshold: 0
+        // });
+
+				$('article').click(function(){
+					window.open($(this).data('url'));
+				});
+
+			});
+			</script>
+{{ /section:page_scripts }}

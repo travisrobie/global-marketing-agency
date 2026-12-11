@@ -1,0 +1,271 @@
+body#about{
+	#privacy_policy_menu{
+		@extend %privacy_policy_menu_right;
+	}
+}
+
+#about_inner{
+	position:relative;
+	min-height:100vh;
+	align-items:center;
+	justify-content:flex-start;
+	display:flex;
+	// background-image:url(https://assets.tbwachiatdayny.com/misc/atrium.jpg);
+	background-color:black;
+
+	@include breakpoint($bp_mobile) {
+		width:100%;
+		height:auto;
+		min-height:100vh;
+		display:block;
+		padding-top:$mobile_text_top;
+		padding-bottom:40px;
+	}
+
+	#about_bg{
+		position:fixed;
+		-webkit-transform: translateZ(0);
+		top:0;
+		left:0;
+		width:100%;
+		height:100%;
+		background-image:url(https://assets.tbwachiatdayny.com/misc/atrium_new.jpg);
+		// background-attachment:fixed;
+		background-position: center;
+		background-size: cover;
+		opacity:.5;
+	}
+
+	// #about_mask{
+	// 	position:absolute;
+	// 	top:0;
+	// 	left:0;
+	// 	width:100%;
+	// 	height:100%;
+	// 	background-color:black;
+	// 	opacity:.5;
+	// }
+
+	#about_row{
+		align-items:flex-start;
+		justify-content:flex-start;
+		display:flex;
+		width:100%;
+
+		p{
+			margin-bottom:3rem;
+
+			a{
+				color:white;
+				text-decoration:underline;
+			}
+		}
+
+		@include breakpoint($bp_mobile) {
+			display:block;
+		}
+	}
+
+
+	h1{
+		@extend %sans-black;
+		color:white;
+		font-size: 2.6rem;
+		text-align: left;
+		margin-bottom:3rem;
+
+		@include breakpoint($bp_mobile) {
+			font-size: 17px;
+			margin-bottom:16px;
+		}
+
+	}
+
+	.about_section {
+		padding-left:6rem;
+		min-height:300px;
+
+		transform:translateY(20px);
+		opacity:0;
+		transition:transform .5s, opacity .5s;
+
+		&.in{
+			opacity:1;
+			transform:translateY(0px);
+		}
+
+		&.about{
+			width:32%;
+			padding-left:$desktop_logo_left;
+		}
+
+		&.office{
+			width:26%;
+		}
+
+		&.inquiries{
+			width:38%;
+		}
+
+		@include breakpoint($bp_mobile) {
+			width: 100% !important;
+			padding: 0 $mobile_text_left !important;
+			min-height:0;
+			margin-bottom:0px;
+
+		}
+		p {
+			font-size: 2.4rem;
+			@extend %sans-reg;
+			color: white;
+			line-height: 3rem;
+			@include breakpoint($bp_mobile) {
+				font-size:17px;
+				line-height:20px;
+
+				font-size:16px;
+				line-height:18px;
+
+
+				&.copyright{
+					//margin-top:100px;
+				}
+			}
+		}
+	}
+
+	>div:first-of-type{
+		width:33%;
+
+
+	}
+}
+
+#policy_links{
+
+	display:inline-block;
+	position:fixed;
+	bottom: $desktop_logotype_bottom;
+    right: $desktop_hamburger_right;
+    @extend %sans-bold;
+    font-size: 12px;
+    color:white;
+
+    a{
+    	color:white;
+    	text-decoration:none;
+    	display:inline-block;
+    	margin-left:20px;
+    	cursor:pointer;
+
+    	&:hover{
+    		text-decoration:underline;
+    	}
+    }
+
+
+	@include breakpoint($bp_mobile) {
+		display:none;
+	}
+}
+
+// #policies{
+// 	padding:$mobile_text_top $mobile_text_left;
+// 	min-height:100vh;
+// 	width:100%;
+//
+// 	position:absolute;
+//
+// 	top:0;
+// 	left:-100%;
+//
+// 	opacity:0;
+//
+// 	transition:left 0s, opacity .3s;
+// 	transition-delay:.5s, 0s;
+//
+// 	&.active{
+// 		left:0;
+// 		opacity:1;
+// 		transition-delay:0s, 0s;
+//
+// 		#policies_page_logo, #policies_page_logotype, #close_x{
+// 			display:block;
+// 		}
+// 	}
+//
+// 	z-index:2000;
+// 	background-color:white;
+//
+// 	@include breakpoint($bp_desktop) {
+// 		padding:$desktop_text_top 105px $desktop_text_top $desktop_text_left;
+// 	}
+//
+// 	.policy{
+// 		display:none;
+//
+// 		&.active{
+// 			display:block;
+// 		}
+//
+// 		h1{
+// 			@extend %sans-black;
+// 			font-size:8rem;
+// 			margin-bottom:3rem;
+// 		}
+//
+// 		h3{
+// 			@extend %sans-bold;
+// 			font-size:2rem;
+// 		}
+//
+// 		blockquote{
+// 			margin-left:2rem;
+// 		}
+//
+// 		p, blockquote, ul{
+// 			@extend %sans-reg;
+// 			font-size:2rem;
+// 			line-height:2.4rem;
+// 			margin-bottom:2rem;
+//
+// 			strong{
+// 				@extend %sans-bold;
+// 			}
+//
+// 			a{
+// 				text-decoration:underline;
+// 			}
+// 		}
+// 	}
+//
+// 	#policies_page_logotype{
+// 		@extend #logotype;
+//
+// 		color:black;
+// 		z-index:4000;
+//
+// 		display:none;
+// 	}
+//
+// 	#policies_page_logo{
+// 		@extend #logo;
+// 		@extend %black_logo;
+// 		display:none;
+// 	}
+//
+// 	#close_x{
+// 		position:fixed;
+// 		top:50px;
+// 		right:70px;
+// 		width:24px;
+// 		height:24px;
+// 		cursor:pointer;
+//
+// 		display:none;
+//
+// 		background-image:url(https://assets.tbwachiatdayny.com/misc/close_x.svg);
+// 		background-repeat:no-repeat;
+// 		background-size:contain;
+// 	}
+// }

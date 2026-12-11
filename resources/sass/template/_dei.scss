@@ -1,0 +1,175 @@
+body#diversity-inclusion{
+	#privacy_policy_menu{
+		@extend %privacy_policy_menu_right;
+
+	}
+}
+
+#dei_head{
+	background-color:$gold;
+	min-height:100vh;
+	display:flex;
+	flex-wrap:wrap;
+	align-content:center;
+
+  padding:$mobile_text_top $mobile_text_left 60px $mobile_text_left;
+
+	@include breakpoint($bp_desktop) {
+		padding:$desktop_text_top $desktop_hamburger_right $desktop_text_top $desktop_logo_left;
+
+		article{
+			width:50%;
+
+			&:first-of-type{
+				padding-right:5rem;
+			}
+
+			&:last-of-type{
+				padding-left:2rem;
+				padding-right:5rem;
+			}
+		}
+	}
+
+	.article_wrapper{
+		display:block;
+
+		article{
+
+		}
+
+		@include breakpoint($bp_desktop) {
+	    display:flex;
+			article{
+				width:50%;
+
+				&:first-of-type{
+					padding-right:2rem;
+				}
+
+				&:last-of-type{
+					padding-left:2rem;
+				}
+			}
+	  }
+
+	}
+
+	h1{
+		@extend %sans-black;
+		font-size: 25px;
+		margin-bottom:30px;
+		color:white;
+		user-select: none;
+		width:100%;
+
+		@include breakpoint($bp_desktop) {
+			font-size: 8rem;
+			// margin-bottom:11rem;
+		}
+	}
+
+	p{
+		@extend %sans-reg;
+		// color:white;
+		font-size:18px;
+		line-height:20px;
+		user-select: none;
+		margin-bottom:20px;
+		@include breakpoint($bp_desktop) {
+			font-size:2.2rem;
+			letter-spacing:.06rem;
+			line-height:2.9rem;
+			margin-bottom:2.4rem;
+		}
+	}
+
+
+
+	.animated{
+		transform:translateY(20px);
+		opacity:0;
+		transition:transform .5s, opacity .5s;
+
+		&.in{
+			opacity:1;
+			transform:translateY(0px);
+		}
+	}
+}
+
+
+#dei_projects{
+	h1{
+		@extend %sans-black;
+		font-size: 17px;
+		margin-bottom:6px;
+		color:white;
+		user-select: none;
+		width:100%;
+
+		@include breakpoint($bp_desktop) {
+			font-size: 4.4rem;
+			letter-spacing:.25rem;
+			margin-bottom:3rem;
+		}
+	}
+
+	p{
+		@extend %sans-reg;
+		color:white;
+		font-size:17px;
+		line-height:20px;
+		user-select: none;
+		margin-bottom:20px;
+
+		@include breakpoint($bp_desktop) {
+			font-size:2rem;
+			// letter-spacing:.03rem;
+			line-height:2.9rem;
+			margin-bottom:2.4rem;
+			width:75%;
+		}
+	}
+	article{
+
+		background-image:url(/site/themes/tbwa/images/dei_placeholder.png);
+		background-size:cover;
+		background-position:center;
+		position:relative;
+
+		@include breakpoint($bp_desktop) {
+			height:0;
+			padding-bottom:56.25%;
+		}
+
+		.article_inner{
+			background-color:rgba(0,0,0,0.6);
+			padding:$mobile_text_left;
+			opacity:0;
+			transition: opacity 1.3s linear, padding-top 1.7s ease-out;
+			-webkit-transition: opacity 1.3s linear, padding-top 1.7s ease-out;
+
+			@include breakpoint($bp_desktop) {
+				padding:200px $desktop_hamburger_right 0 $desktop_logo_left;
+				display:flex;
+				position:absolute;
+				top:0;
+				left:0;
+				bottom:0;
+				right:0;
+				justify-content:center;
+				flex-direction:column;
+			}
+
+			&.show_copy{
+				opacity:1;
+
+				@include breakpoint($bp_desktop) {
+					padding-top:0;
+				}
+			}
+		}
+	}
+
+}

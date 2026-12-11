@@ -1,0 +1,19 @@
+title: 'Default Globals'
+sections:
+  main:
+    display: Main
+    fields:
+      -
+        handle: site_name
+        field:
+          type: text
+          display: 'Website Name'
+          instructions: 'The name of your website'
+          localizable: true
+      -
+        handle: logotype
+        field:
+          type: text
+          display: Logotype
+          validate: required
+taxonomies: true

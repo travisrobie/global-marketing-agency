@@ -1,0 +1,66 @@
+body#allyship{
+	#privacy_policy_menu{
+		@extend %privacy_policy_menu_right;
+
+	}
+}
+
+#allyship_section{
+  padding:126px $mobile_text_left 60px $mobile_text_left;
+
+  @include breakpoint($bp_desktop) {
+    padding:0px $desktop_hamburger_right $desktop_text_top $desktop_logo_left;
+		padding-top:calc(#{$desktop_text_top} + 2.6rem)
+  }
+
+	p{
+		@extend %sans-black;
+		font-size: 20px;
+		line-height:28px;
+		margin-bottom:28px;
+		color:white;
+		user-select: none;
+		// letter-spacing:1px;
+
+		transform:translateY(400px);
+		transition:transform 1.5s, opacity 1.5s;
+		transform-origin: right top;
+		opacity:0;
+
+		&.in{
+			opacity:1;
+			transform:translateY(0px);
+		}
+
+		a{
+			color:white;
+			text-decoration:underline;
+		}
+
+		br.dt_only{
+			display:none;
+		}
+
+		@include breakpoint($bp_mobile_ls) {
+			br.mobile_only{
+				display:none;
+			}
+		}
+
+		@include breakpoint($bp_desktop) {
+			font-size: 4rem;
+			line-height:5.2rem;
+			margin-bottom:5.2rem;
+			letter-spacing:.1rem;
+
+			br.dt_only{
+				display:inline;
+			}
+
+			br.mobile_only{
+				display:none;
+			}
+
+		}
+	}
+}

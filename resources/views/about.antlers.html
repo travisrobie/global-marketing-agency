@@ -1,0 +1,31 @@
+<section id="about_inner">
+	<div id="about_bg"></div>
+	<!-- <div id="about_mask"></div> -->
+	<div id="about_row">
+		<article class="about_section about">
+			<h1>About Us</h1>
+			<p>{{ about_us | nl2br }}</p>
+		</article>
+		<article class="about_section office">
+			<h1>The Office</h1>
+			<p>{{ the_office | nl2br }}</p>
+		</article>
+		<article class="about_section inquiries">
+			<h1>Inquiries</h1>
+			{{ inquiries }}
+			<p class="copyright">© {{ now format="Y" }} TBWA</p>
+		</article>
+	</div>
+</section>
+
+
+{{ section:page_vars }}
+	<meta property="og:title"         content="TBWA\Chiat\Day NY - About" />
+	<meta property="og:description"   content="We’re the New York office of TBWA\Chiat\Day. We’re known as the Disruption® Company. And we help brands find strategic and creative white space through the power of Disruption." />
+	<meta property="og:image"         content="https://assets.tbwachiatdayny.com/misc/atrium.jpg" />
+{{ /section:page_vars }}
+
+<!-- everything between these tags will disappear from your template... -->
+{{ section:page_scripts }}
+    {{ theme:js src="about.min" tag="true" cache_bust="true"}}
+{{ /section:page_scripts }}

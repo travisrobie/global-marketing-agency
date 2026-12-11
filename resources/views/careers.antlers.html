@@ -1,0 +1,18 @@
+<section id="careers_bottom"></section>
+
+{{ section:page_vars }}	
+
+	<meta property="og:title"         content="TBWA\Chiat\Day NY - Careers" />
+	<meta property="og:description"   content="We’re the New York office of TBWA\Chiat\Day. We’re known as the Disruption® Company. And we help brands find strategic and creative white space through the power of Disruption." />
+	<meta property="og:image"         content="https://assets.tbwachiatdayny.com/misc/atrium.jpg" />
+
+{{ /section:page_vars }}
+
+{{ section:page_scripts }}
+   	{{ theme:js src="careers.min" tag="true" cache_bust="true"}}
+   	<script>
+		$(function(){
+		    $('#main').tbwacareers('NY');
+		});
+	</script>
+{{ /section:page_scripts }}

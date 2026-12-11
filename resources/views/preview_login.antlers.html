@@ -1,0 +1,28 @@
+<section id="preview_login">
+
+{{ protect:password_form }}
+
+    {{ if no_token }}
+        No token has been provided.
+    {{ /if }}
+
+    {{ if error }}
+        {{ error }}
+    {{ /if }}
+
+    <input type="password" name="password" />
+
+    <button>Submit</button>
+
+{{ /protect:password_form }}
+
+</section>
+
+<!-- everything between these tags will disappear from your template... -->
+{{ section:page_scripts }}
+    <script>
+    	$(function(){
+    		checkForImagesLoaded(function(){});
+    	})
+    </script>
+{{ /section:page_scripts }}

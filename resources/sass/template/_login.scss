@@ -1,0 +1,25 @@
+//FORM RESET
+
+#preview_login{
+
+	height:100vh;
+	width:100%;
+	background-color:$gold;
+	display:flex;
+	justify-content:center;
+	align-items:center;
+
+	font-size:24px;
+
+	form{
+		button, input{
+			font-size:24px;
+			display:block;
+			margin:5px;
+
+			@include breakpoint($bp_desktop) {
+				display:inline-block;
+			}
+		}
+	}
+}

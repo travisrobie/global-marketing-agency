@@ -1,0 +1,24 @@
+@import "./partials/reset";
+@import "./partials/mixins";
+@import "./partials/fonts";
+
+@import "./vendor/breakpoint/breakpoint";
+@import "./vendor/burger";
+@import "./vendor/overlay_scrollbars/OverlayScrollbars";
+@import "./vendor/overlay_scrollbars/os-theme-minimal-light";
+@import "./vendor/swiper";
+
+@import "./partials/base_styles";
+
+@import "./template/main";
+@import "./template/case_studies";
+@import "./template/case";
+@import "./template/about";
+// @import "./template/clients";
+@import "./template/allyship";
+@import "./template/dei";
+@import "./template/careers";
+@import "./template/people";
+@import "./template/policies";
+@import "./template/news";
+@import "./template/login";

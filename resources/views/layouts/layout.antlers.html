@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<head>
+	<title>TBWA\Chiat\Day NY. We are The Disruption Company</title>
+
+    <link rel="shortcut icon" href="https://assets.tbwachiatdayny.com/misc/favicon.ico" type="image/x-icon" />
+    <link rel="icon" href="https://assets.tbwachiatdayny.com/misc/favicon.ico" />
+
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<meta property="og:url"           content="{{ current_url }}" />
+	<meta property="og:type"          content="website" />
+	<meta property="og:image:height"  content="1080" />
+	<meta property="og:image:width"   content="1920" />
+
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@TBWAChiatNY">
+
+	<script>
+		var device="{{ device }}";
+		var baseURL="{{ site:permalink }}";
+	</script>
+
+	{{ yield:page_vars }}
+
+	{{ theme:css src="master" tag="true" cache_bust="true"}}
+
+</head>
+<body id="{{ if last_segment }}{{ last_segment }}{{ else }}projects{{ endif }}">
+
+
+	<div id="intro" class="object-fit__container">
+		<!-- <video id="movingAlphaDemo" class="object-fit__cover" muted playsinline preload data-src="https://assets.tbwachiatdayny.com/misc/skull_intro_2_trimmed.mp4">
+	        <img data-src="https://assets.tbwachiatdayny.com/misc/skull_intro.jpg">
+		</video> -->
+		<div class="loader">
+			<div class="img_preloader">
+				<img src="https://assets.tbwachiatdayny.com/misc/loader.gif">
+			</div>
+		</div>
+		<div class="accolades">
+			<div class="img_preloader">
+				<img src="https://assets.tbwachiatdayny.com/misc/BlackSkull_YellowBG.jpg">
+				<img src="https://assets.tbwachiatdayny.com/misc/BlackSkull_YellowBG_mobile.jpg">
+				<img src="https://assets.tbwachiatdayny.com/misc/AdAge_logo_white.svg">
+				<!-- <img src="https://assets.tbwachiatdayny.com/misc/Adweek_logo_white.svg"> -->
+				<img src="https://assets.tbwachiatdayny.com/misc/Fast_Company_logo_white.svg">
+			</div>
+			<div class="accolades_inner">
+				<div class="accolades_bg"></div>
+				<div id="accolades_loading_dots" class="loading_dots">
+					<div class="loading-dot"></div>
+					<div class="loading-dot"></div>
+					<div class="loading-dot"></div>
+				    <div class="loading-dot"></div>
+				</div>
+				<div class="accolade adweek"><p>2021<br>Global Agency<br>of the Year</p></div>
+				<div class="accolade fastcompany"><p>2018-2022<br>World's Most<br>Innovative Companies</p></div>
+				<div class="accolade adage"><p>2022<br>Agency Network<br>of the Year</p></div>
+			</div>
+		</div>
+	</div>
+
+	<main>
+		{{ template_content }}
+	</main>
+
+	<nav id="vertical_pagination" class="careers_vert_pag"></nav>
+
+	<nav id="main_nav">
+		<div id="nav_inner">
+			<ul>
+				<li><a class="{{ if url == '/#grid' || url == '/' }}active{{ endif }}" id="projects_link"><span>Work</span></a></li>
+				{{ nav from="/" is_hidden:isnt="true" }}
+					<li><a class="{{ if is_current || is_parent }}active{{ endif }}" href="{{ url }}"><span>{{ title }}</span></a></li>
+				{{ /nav }}
+			</ul>
+		</div>
+	</nav>
+
+	<div id="logo_hitarea_desktop"></div>
+
+	<div id="logo">
+		<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASYAAADoAQMAAAB4n9vpAAAAA1BMVEX///+nxBvIAAAAAXRSTlMAQObYZgAAAB9JREFUeNrtwYEAAAAAw6D5U1/hAFUBAAAAAAAAAMBvInAAAZzfswUAAAAASUVORK5CYII=">
+	</div>
+
+	<div id="nav_toggle">
+		<span class="burger-icon"></span>
+	</div>
+
+	<h1 id="logotype"><span>TBWA\Chiat\Day New York</span></h1>
+
+	<!-- <div id="gdpr_prompt">
+	  <div>This website uses cookies to improve your experience.</div>
+	  <div><a id="accept_cookies">Accept Cookies</a><a href="/cookie-policy">Cookie Policy</a></div>
+	</div> -->
+
+	<div id="privacy_policy_menu">
+		<h1><span>TBWA\Chiat\Day New York</span></h1>
+		<a href="/legals">Legal Policies</a>
+		<!-- <a href="/terms-of-use"><span class="wide">Terms of Use</span><span class="narrow">Terms</span></a>
+		<a href="/privacy-notice"><span class="wide">Privacy Notice</span><span class="narrow">Privacy</span></a>
+		<a href="/privacy-shield-policy"><span class="wide">Privacy Shield Policy</span><span class="narrow">Privacy Shield</span></a>
+		<a href="/cookie-policy"><span class="wide">Cookie Policy</span><span class="narrow">Cookies</span></a>
+		<a class="wide" href="/california-consumer-privacy-statement"><span class="wide">California Consumer Privacy Statement</span><span class="narrow">CA Consumers</span></a> -->
+</div>
+	</div>
+
+	{{ if config:app:env == 'production' }}<script>console.log = function(){};</script>{{ endif }}
+
+	<!-- <script src="https://assets.tbwachiatdayny.com/js/vendor_bundle_3.js"></script> -->
+	{{ theme:js src="vendor_bundle" tag="true" cache_bust="true"}}
+	{{ theme:js src="master.min" tag="true" cache_bust="true"}}
+
+  {{ yield:page_scripts }}
+
+	<!-- OneTrust Cookies Consent Notice start for tbwachiatdayny.com -->
+	<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js"  type="text/javascript" charset="UTF-8" data-domain-script="f803485e-edc1-4976-96d5-1473617bd024" ></script>
+	<script type="text/javascript">
+	function OptanonWrapper() { }
+	</script>
+	<!-- OneTrust Cookies Consent Notice end for tbwachiatdayny.com -->
+
+
+
+	<!-- Google Analytics -->
+	<!-- <script>
+	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+	ga('create', 'UA-140479315-1', 'auto');
+	ga('send', 'pageview');
+	</script> -->
+	<!-- End Google Analytics -->
+
+</body>
+</html>

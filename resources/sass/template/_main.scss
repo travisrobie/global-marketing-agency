@@ -1,0 +1,779 @@
+html, body{
+	font-size:10px;
+
+	@include breakpoint($bp_desktop) {
+		font-size:6px;
+	}
+
+	@include breakpoint($bp_wide1) {
+		font-size:8px;
+	}
+
+	@include breakpoint($bp_wide2) {
+		font-size:10px;
+	}
+
+
+	height:100%;
+	background-color:black;
+
+	&.interaction_disabled{
+		pointer-events:none;
+	}
+}
+
+main{
+	width:100%;
+	min-height:100vh;
+}
+
+#intro{
+    position:fixed;
+		height:100vh;
+		height:100%;
+		width:100%;
+		top:0;
+		left:0;
+		z-index:5000;
+    background-color:white;
+
+    .img_preloader{
+    	position:absolute;
+    	left:-20px;
+    	width:10px;
+    	height:10px;
+    	overflow:hidden;
+    }
+
+    video{
+		object-fit:cover;
+		width:100%;
+		height:100%;
+		display:none;
+	}
+
+	&.video{
+    	background-color:#e1b833;
+    	background-image:url(https://assets.tbwachiatdayny.com/misc/skull_intro.jpg);
+    	display:flex;
+			justify-content:center;
+			align-items:center;
+			overflow:hidden;
+			background-size:cover;
+			background-position:center;
+
+			video{
+				display:block;
+			}
+    }
+
+
+
+    .accolades{
+    	display:block;
+    	align-items:center;
+    	background-color:#fccc08;
+
+    	opacity:0;
+
+    	position:absolute;
+    	top:0;
+    	left:0;
+			width:100%;
+			height:100%;
+
+    	@extend %sans-black;
+    	color:white;
+    	text-align:center;
+    	font-size:22px;
+			line-height:27px;
+
+    	@include breakpoint($bp_desktop) {
+			font-size:3.5rem;
+			line-height:4rem;
+			display:flex;
+		}
+
+		@include breakpoint($bp_mobile_ls) {
+			display:flex;
+		}
+
+		.accolades_inner{
+			display:flex;
+			width:100%;
+			height:100%;
+			align-items:center;
+			justify-content:center;
+			flex-direction:column;
+
+			// .accolade_screen{
+			// 	width:75%;
+			// 	height:100vh;
+			// 	background-color:$gold;
+			// 	position:absolute;
+			// 	top:0;
+
+			// 	&.left{
+			// 		left:0;
+			// 	}
+
+			// 	&.right{
+			// 		right:0;
+			// 	}
+			// }
+
+			.accolades_bg{
+				position:absolute;
+				top:0;
+				left:0;
+				width:100%;
+				height:100%;
+				background-image:url(https://assets.tbwachiatdayny.com/misc/BlackSkull_YellowBG_mobile.jpg);
+	    	background-size:cover;
+	    	background-position:center;
+	    	overflow:hidden;
+				will-change:transform;
+
+	    	@include breakpoint($ls) {
+				background-image:url(https://assets.tbwachiatdayny.com/misc/BlackSkull_YellowBG.jpg);
+	    	}
+
+	    	img{
+	    		opacity:0;
+	    	}
+			}
+
+			.loading_dots{
+				bottom:20%;
+				opacity:.5;
+				left:calc(50%-35px);
+
+				@include breakpoint($bp_mobile_ls) {
+					bottom:11%;
+				}
+			}
+
+			.loading-dot {
+			    width: 8px;
+			    height: 8px;
+			    margin: 0 4px;
+			    background: black;
+			}
+
+			.accolade{
+				width:100%;
+				padding:0 20px;
+				background-position:top;
+				background-size:auto 30px;
+				background-repeat:no-repeat;
+				padding-top:40px;
+				opacity:0;
+				margin:30px 0;
+
+				&.adage{
+					background-image:url(https://assets.tbwachiatdayny.com/misc/AdAge_logo_white.svg);
+				}
+				&.adweek{
+					background-image:url(https://assets.tbwachiatdayny.com/misc/Adweek_logo_white.svg);
+				}
+				&.fastcompany{
+					background-image:url(https://assets.tbwachiatdayny.com/misc/Fast_Company_logo_white.svg);
+				}
+			}
+
+			@include breakpoint($bp_desktop) {
+				flex-direction:row;
+				height:auto;
+				height:220px;
+				overflow:visible;
+				align-items:flex-start;
+
+				p{
+					margin-top:40px;
+					opacity:0;
+				}
+
+				.accolade{
+					background-size:auto 6rem;
+					padding-top:8rem;
+					width:33.333%;
+				}
+			}
+
+			@include breakpoint($bp_mobile_ls) {
+				flex-direction:row;
+				height:220px;
+				overflow:visible;
+				align-items:flex-start;
+
+				p{
+					margin-top:20px;
+					opacity:0;
+				}
+
+				.accolade{
+					width:33.333%;
+				}
+			}
+
+		}
+    }
+
+
+    .loader{
+
+    	background-image:url(https://assets.tbwachiatdayny.com/misc/loader.gif);
+    	background-size:auto 70%;
+			background-position:50% -5%;
+			background-repeat:no-repeat;
+			// position:fixed;
+
+			position:absolute;
+    	top:0;
+    	left:0;
+			width:100%;
+			height:100%;
+
+			opacity:0;
+    }
+}
+
+#logo_hitarea_desktop{
+	-webkit-transform: translateZ(0);
+	position:fixed;
+	top:$desktop_logo_top;
+	left:$desktop_logo_left;
+	height:46px;
+	width:30px;
+	z-index:1050;
+	display:none;
+	cursor:pointer;
+
+	@include breakpoint($bp_desktop) {
+		display:block;
+	}
+}
+
+#logo{
+	-webkit-transform: translateZ(0);
+	position:fixed;
+	z-index:1040;
+	width:30px;
+	height:45px;
+	top:$mobile_logo_top;
+	left:$mobile_logo_left;
+	background-image:url(https://assets.tbwachiatdayny.com/misc/skull.svg);
+	background-size:contain;
+	background-repeat:no-repeat;
+	cursor:pointer;
+
+	img{
+		display:none;
+	}
+
+	@include breakpoint($bp_desktop) {
+
+		background:none;
+		pointer-events:none;
+
+		img{
+			display:inline-block;
+			max-width: 100%;
+			background-size: 100%;
+			background-image: url('https://assets.tbwachiatdayny.com/misc/skull_sequence.png');
+		}
+
+		&.active{
+			pointer-events:all;
+		}
+
+		top:8px;
+		left:65px;
+		width:160px;
+	}
+}
+
+%black_logo{
+	-webkit-transform: translateZ(0);
+	background-image:url(https://assets.tbwachiatdayny.com/misc/skull_black.png);
+	width:50px;
+	height:45px;
+
+	pointer-events:all;
+
+	background-size:contain;
+	background-repeat:no-repeat;
+
+	top:24px;
+	left:$mobile_logo_left;
+
+	@include breakpoint($bp_desktop) {
+		top: $desktop_logo_top;
+		left: $desktop_logo_left;
+	}
+
+	img{
+		display:none;
+	}
+}
+
+#logotype{
+	-webkit-transform: translateZ(0);
+
+	position:fixed;
+	z-index:1050;
+	color:white;
+	display:none;
+	@extend %sans-reg;
+	bottom: $mobile_logotype_bottom;
+    left: $mobile_logo_left;
+    font-size: 12px;
+    user-select: none;
+    transition:color .2s;
+
+    &.dark_mode{
+    	color:$grey_text;
+    }
+
+    @include breakpoint($bp_desktop) {
+			display:inline-block;
+		bottom: $desktop_logotype_bottom;
+    	left: $desktop_logo_left;
+	}
+}
+
+#privacy_policy_menu{
+
+	display:block;
+	position:relative;
+	background-color:black;
+	user-select: none;
+	@extend %sans-reg;
+	font-size: 12px;
+	line-height:24px;
+	z-index:300;
+	// height:80px;
+	width:100%;
+	padding:$mobile_logo_left;
+	// columns:70px 2;
+	// column-fill:balance;
+	color:white;
+
+	h1{
+		// column-span:all;
+		margin-bottom:10px;
+		width:100%;
+	}
+
+	&.dark_mode a{
+		color:$grey_text;
+	}
+
+
+		display:flex;
+		flex-wrap:wrap;
+
+		a{
+			color:white;
+			text-decoration:underline;
+			display:inline-block;
+			width:50%;
+			// margin-bottom:4px;
+
+			&.wide{
+				width:100%;
+			}
+		}
+
+		span.narrow{
+			display:none;
+		}
+
+
+
+
+	@include breakpoint($bp_desktop){
+		display:block;
+		font-size: 12px;
+		line-height:12px;
+		z-index:1035;
+		column-count:1;
+
+		-webkit-transform: translateZ(0);
+		display:block;
+		position:fixed;
+		background:none;
+
+		bottom: $desktop_logotype_bottom;
+		text-align:center;
+		width:calc(100% - 170px - 220px);
+		left:220px;
+		padding:0 0 0 20px;
+
+		h1{
+			display:none;
+		}
+		a, a.wide{
+			margin:0 5px;
+			text-decoration:none;
+			opacity:.8;
+			width:auto;
+
+			&:hover{
+				text-decoration:underline;
+				opacity:1;
+			}
+		}
+
+		span.narrow{
+			display:inline;
+		}
+
+		span.wide{
+			display:none;
+		}
+
+	}
+
+	@include breakpoint($bp_desktop_privacy_footer){
+			span.wide{
+				display:inline;
+			}
+
+			span.narrow{
+				display:none;
+			}
+	}
+}
+
+%privacy_policy_menu_right{
+	@include breakpoint($bp_desktop){
+		text-align:right;
+		right:$desktop_hamburger_right;
+		left:inherit;
+	}
+}
+
+
+
+#nav_toggle{
+	-webkit-transform: translateZ(0);
+	position:fixed;
+	z-index:1030;
+	top:$mobile_logo_top;
+	right:$mobile_hamburger_right;
+
+	transform:rotate(90deg)skew(0deg, -20deg)scaleX(0.85);
+	transition:transform .2s;
+
+	cursor:pointer;
+	//display:none;
+
+	.burger-icon{
+		@include burger(28px, 5px, 6px, #fff);
+	}
+
+	&.open{
+		transform:rotate(0deg)skew(0deg, 0deg)scaleX(1);
+		.burger-icon{
+			@include burger-to-cross(#fff);
+		}
+	}
+
+	@include breakpoint($bp_desktop) {
+		top:$desktop_logo_top;
+		right:$desktop_hamburger_right;
+		&:hover{
+			transform:rotate(0deg)skew(0deg, 0deg)scaleX(1);
+		}
+	}
+}
+
+%black_nav_toggle{
+	.burger-icon{
+		@include burger(28px, 5px, 6px, #000);
+	}
+
+	&.open{
+		.burger-icon{
+			@include burger-to-cross(#000);
+		}
+	}
+}
+
+nav#main_nav{
+	-webkit-transform: translateZ(0);
+	position:fixed;
+	top:0;
+	left:-100%;
+
+	opacity:0;
+
+	transition:left 0s, opacity .2s;
+	transition-delay:.2s, 0s;
+
+	width:100%;
+	height:100vh;
+	z-index:1020;
+	background-color:$gold;
+
+	overflow-y:auto;
+
+
+	&.open{
+		left:0;
+		opacity:1;
+		transition-delay:0s, 0s;
+
+		#nav_inner ul li span{top:0;}
+
+	}
+
+	#nav_inner{
+		display:flex;
+		flex-direction:column;
+		justify-content:center;
+		align-items:center;
+		padding:6rem 0;
+		min-height:100%;
+
+		ul{
+			//width:100%;
+			text-align:center;
+			li{
+				@extend %sans-black;
+				display:block;
+				font-size:46px;
+				height:60px;
+
+				cursor:pointer;
+
+				transition:color .2s;
+
+				overflow:hidden;
+
+				user-select: none;
+
+				a{
+					color:white;
+					transition:color .5s;
+
+					&:hover, &.active{
+						color:black;
+					}
+				}
+
+
+				span{
+					position:relative;
+					top:6rem;
+					transition:top .4s;
+					transition-delay:.3s;
+				}
+			}
+
+			@include breakpoint($bp_desktop) {
+				li{
+					font-size:80px;
+					height:86px;
+					margin-bottom:10px;
+
+					span{
+						top:86px;
+					}
+				}
+			}
+		}
+	}
+}
+
+
+#gdpr_prompt{
+	position:fixed;
+	bottom:-300px;
+	transition:bottom .5s;
+
+	&.active{
+		bottom:0px;
+	}
+
+	left:0;
+	width:100%;
+	background-color:black;
+	z-index:4000;
+	@extend %sans-bold;
+
+	padding:$mobile_logo_left;
+
+	@include breakpoint($bp_desktop) {
+		padding:20px 10px 20px $desktop_logo_left;
+	}
+
+	div{
+		color:white;
+		font-size:16px;
+
+		&:first-of-type{
+			margin-bottom:14px;
+		}
+
+		@include breakpoint($bp_desktop) {
+			display:inline-block;
+			line-height:30px;
+
+			&:first-of-type{
+				margin-bottom:0;
+				margin-right:$mobile_logo_left;
+			}
+		}
+
+		a{
+			color:$gold;
+			margin-right:$mobile_logo_left;
+			text-decoration:underline;
+			cursor:pointer;
+		}
+	}
+}
+
+.content {
+	width:90%;
+	@include breakpoint($bp_mobile) {width:58%}
+	display: flex;
+	align-content: center;
+	justify-content: center;
+
+	h1{
+		@extend %sans-black;
+		color:white;
+		font-size: 12em;
+		text-align: center;
+		line-height: .9em;
+
+		@include breakpoint($bp_mobile) {
+			color:white;
+			font-size: 4.5em;
+			text-align: center;
+			line-height: 1.1em;
+		}
+	}
+}
+
+
+
+/* SWIPER */
+@mixin swiper_next_prev_desktop{
+	width:14rem;
+	height:14rem;
+	background-size:70px auto;
+	margin-top:0;
+	opacity:0;
+	transition:opacity .2s;
+
+	height:100%;
+	top:0;
+
+	cursor:pointer;
+
+	&:focus{
+		outline:none;
+	}
+	&:hover{
+		opacity:1;
+	}
+
+	&.prompt{
+		transition:opacity 2s;
+
+		&.in{
+			transition:opacity .2s;
+			opacity:1;
+		}
+	}
+
+	&.tablet{
+		opacity:1;
+	}
+}
+
+@mixin swiper_next_desktop{
+	background-image:url(https://assets.tbwachiatdayny.com/misc/carousel_arrow_right.svg);
+	background-position:left;
+	right:0;
+}
+
+@mixin swiper_prev_desktop{
+	background-image:url(https://assets.tbwachiatdayny.com/misc/carousel_arrow_left.svg);
+	background-position:right;
+	left:0;
+}
+
+@keyframes carouselArrowPrompt {
+  from {opacity:1;}
+  to {opacity:0;}
+}
+
+%swiper_next_mobile{
+	background-image:url(https://assets.tbwachiatdayny.com/misc/case_arrow_right.svg);
+	background-size:contain;
+	right:34px;
+	height:40px;
+	margin-top:-20px;
+}
+
+%swiper_prev_mobile{
+	background-image:url(https://assets.tbwachiatdayny.com/misc/case_arrow_left.svg);
+	left:34px;
+	background-size:contain;
+	height:40px;
+	margin-top:-20px;
+}
+
+
+
+
+/* LOADING DOTS */
+.loading_dots{
+	position:absolute;
+}
+
+.loading-dot {
+    float: left;
+    border-radius: 50%;
+    opacity: 0;
+    animation: loadingFade 1s infinite;
+}
+
+.loading-dot:nth-child(1) {
+	animation-delay: 0s;
+}
+
+.loading-dot:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.loading-dot:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.loading-dot:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+@-webkit-keyframes loadingFade {
+    0% { opacity: 0; }
+    50% { opacity: 0.8; }
+    100% { opacity: 0; }
+}
+
+@-moz-keyframes loadingFade {
+    0% { opacity: 0; }
+    50% { opacity: 0.8; }
+    100% { opacity: 0; }
+}
+
+@keyframes loadingFade {
+    0% { opacity: 0; }
+    50% { opacity: 0.8; }
+    100% { opacity: 0; }
+}

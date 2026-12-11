@@ -1,0 +1,117 @@
+title: About
+sections:
+  main:
+    display: Main
+    fields:
+      -
+        handle: about_us
+        field:
+          type: textarea
+          display: 'About Us'
+          validate: required
+      -
+        handle: the_office
+        field:
+          type: textarea
+          display: 'The Office'
+          validate: required
+      -
+        handle: inquiries
+        field:
+          type: bard
+          restrict_assets: true
+          display: Inquiries
+          instructions: |-
+            Basic styles only!
+            Return, carriage returns and links.
+            Other styling will break the layout.
+          validate: required
+          save_html: true
+          buttons:
+            - bold
+            - italic
+            - unorderedlist
+            - orderedlist
+            - html
+            - quote
+            - codeblock
+            - h1
+            - h2
+            - h3
+            - h4
+            - h5
+            - h6
+            - anchor
+  policies:
+    display: Policies
+    fields:
+      -
+        handle: terms_of_service
+        field:
+          type: bard
+          restrict_assets: true
+          display: 'Terms of Service'
+          validate: required
+          save_html: true
+          buttons:
+            - bold
+            - italic
+            - unorderedlist
+            - orderedlist
+            - html
+            - quote
+            - codeblock
+            - h1
+            - h2
+            - h3
+            - h4
+            - h5
+            - h6
+            - anchor
+      -
+        handle: privacy_policy
+        field:
+          type: bard
+          restrict_assets: true
+          display: 'Privacy Policy'
+          validate: required
+          save_html: true
+          buttons:
+            - bold
+            - italic
+            - unorderedlist
+            - orderedlist
+            - html
+            - quote
+            - codeblock
+            - h1
+            - h2
+            - h3
+            - h4
+            - h5
+            - h6
+            - anchor
+      -
+        handle: privacy_shield_policy
+        field:
+          type: bard
+          restrict_assets: true
+          display: 'Privacy Shield Policy'
+          validate: required
+          save_html: true
+          buttons:
+            - bold
+            - italic
+            - unorderedlist
+            - orderedlist
+            - html
+            - quote
+            - codeblock
+            - h1
+            - h2
+            - h3
+            - h4
+            - h5
+            - h6
+            - anchor
+taxonomies: true

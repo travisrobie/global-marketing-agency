@@ -1,0 +1,65 @@
+{{ partial:projects_grid_carousel }}
+
+<div id="toggle_grid"><div></div><div></div><div></div><div></div></div>
+
+<div id="project_loading_dots" class="loading_dots">
+	<div class="loading-dot"></div>
+	<div class="loading-dot"></div>
+	<div class="loading-dot"></div>
+    <div class="loading-dot"></div>
+</div>
+
+<div id="next_project_block"></div>
+
+<section id="case_study_holster1" class="case_holster"></section>
+<section id="case_study_holster2" class="case_holster top_dog">
+	{{ if last_segment != "" }}
+		{{ partial:project_content }}
+	{{ endif }}
+</section>
+
+<!-- {{ if last_segment == "" }}
+
+	<div id="intro" class="object-fit__container">
+		<video id="movingAlphaDemo" class="object-fit__cover" muted playsinline>
+	        <source data-src="https://assets.tbwachiatdayny.com/misc/skull_intro_2.mp4" type="video/mp4">
+		</video>
+	</div>
+
+{{ endif }}-->
+
+<!-- <nav id="vertical_pagination" class="careers_vert_pag"></nav> -->
+
+{{ section:page_vars }}
+	
+	{{ if last_segment == "" }}
+		<meta property="og:title"         content="TBWA\Chiat\Day NY" />
+		<meta property="og:description"   content="We’re the New York office of TBWA\Chiat\Day. We’re known as the Disruption® Company. And we help brands find strategic and creative white space through the power of Disruption." />
+		<meta property="og:image"         content="https://assets.tbwachiatdayny.com/misc/BlackSkull_YellowBG.jpg" />
+
+		<script>
+			page = "case_studies";
+			baseURL = "{{ site_url | remove_right:/ }}";
+		</script>
+	{{ else }}
+		<meta property="og:title"         content="TBWA\Chiat\Day NY - {{ client }} - {{ project_name }}" />
+		<meta property="og:description"   content="{{ description }}" />
+		<meta property="og:image"         content="{{ masthead_background_image replace='s3.amazonaws.com/|' }}" />
+
+		<script>
+			page="case";
+			caseIndex='{{ order | subtract:1 }}';
+			casePath='{{ url }}';
+			baseURL = "{{ site_url | remove_right:/ }}";
+		</script>
+	{{ endif }}
+
+{{ /section:page_vars }}
+
+{{ section:page_scripts }}
+	
+	<script src="https://player.vimeo.com/api/player.js"></script>
+	
+	{{ theme:js src="case_studies.min.js" tag="true" cache_bust="true"}}
+   
+{{ /section:page_scripts }}
